@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 30 Day Walking Challenge</title>
+<style>
+body {
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  text-align: center;
+}
+h1 { color: #64e6a0; }
+.card {
+  background: #202d38;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+input { width: 25px; height: 25px; accent-color: #35d879; }
+.progress {
+  background: #394650;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 14px;
+}
+#bar { background: #35d879; height: 14px; width: 0%; }
+button {
+  background: #35d879;
+  color: #101820;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>🚶 My Walking Challenge</h1>
+<h3>30 Days • One Step at a Time</h3>
+<h2 id="count">0 / 30 Days Completed</h2>
+<div class="progress"><div id="bar"></div></div>
+<div id="days"></div>
+
+<script>
+const days = document.getElementById("days");
+const saved = JSON.parse(localStorage.getItem("walkDays") || "[]");
+
+for(let i=1;i<=30;i++){
+  days.innerHTML += `
+  <div class="card">
+    <span>Day ${i}</span>
+    <input type="checkbox" id="d${i}"
+    ${saved.includes(i) ? "checked" : ""}
+    onchange="update(${i},this.checked)">
+  </div>`;
+}
+
+function update(day, checked){
+  const index = saved.indexOf(day);
+  if(checked && index === -1) saved.push(day);
+  if(!checked && index !== -1) saved.splice(index,1);
+  localStorage.setItem("walkDays",JSON.stringify(saved));
+  refresh();
+}
+function refresh(){
+  document.getElementById("count").innerText =
+    saved.length + " / 30 Days Completed";
+  document.getElementById("bar").style.width =
+    (saved.length/30*100) + "%";
+}
+refresh();
+</script>
+</body>
+</html>
